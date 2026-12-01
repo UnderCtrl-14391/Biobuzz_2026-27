@@ -18,7 +18,7 @@ public class AutonomoIgao extends LinearOpMode {
 
     public DcMotorEx Shooter1,Shooter2;
 
-    public Servo servo1, servo2;
+    public CRServo servo1, servo2;
 
     public void HardwareMap(com.qualcomm.robotcore.hardware.HardwareMap hardwareMap) {
         FrenteD = hardwareMap.get(DcMotor.class, "direita");
@@ -58,7 +58,7 @@ public class AutonomoIgao extends LinearOpMode {
 
     }
 
-    public void autonomous(int Dfrente, int Efrente, int trasD, int trasE,double Dpower, double Epower, double intake, double shooter1, double shooter2) {
+    public void autonomous(int Dfrente, int Efrente, int trasD, int trasE,double Dpower, double Epower, double intake, double shooter1, double shooter2, int sleep) {
 
         Intake.setPower(intake);
         FrenteE.setPower(Epower);
