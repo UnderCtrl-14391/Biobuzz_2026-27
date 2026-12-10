@@ -5,10 +5,20 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 @Autonomous
 public class autonomoIgao2 extends AutonomoIgao{
 
-    @Override
-    public void autonomous(int Dfrente, int Efrente, int trasD, int trasE, double Dpower, double Epower, double intake, double shooter1, double shooter2, int sleep) {
-        super.autonomous(Dfrente, Efrente, trasD, trasE, Dpower, Epower, intake, shooter1, shooter2, sleep);
 
-        autonomous(1000,1000,1000,1000,0.5,0.5,0.7,6000,6000,3000);
+    public void autonomous ( int Dfrente, int Efrente, int trasD, int trasE, double Dpower,
+                             double Epower, double intake, double shooter1, double shooter2, int sleep) {
+        super.autonomous(Dfrente, Efrente, trasD, trasE, Dpower, Epower, intake, shooter1, shooter2, sleep);
+    }
+    @Override
+    public void runOpMode() {
+        HardwareMap(hardwareMap);
+        waitForStart();
+
+        if (opModeIsActive()) {
+
+
+            autonomous(22000, 22000, 22000, 22000, 0.5, 0.5, 0.7, 0, 0, 4324000);
+        }
     }
 }

@@ -22,13 +22,13 @@ public class AutonomoIgao extends LinearOpMode {
 
     //setar o hardwareMap dos motores
     public void HardwareMap(com.qualcomm.robotcore.hardware.HardwareMap hardwareMap) {
-        FrenteD = hardwareMap.get(DcMotor.class, "direita");
-        FrenteE = hardwareMap.get(DcMotor.class, "esquerda");
-        TrasD = hardwareMap.get(DcMotor.class, "trasD");
-        TrasE = hardwareMap.get(DcMotor.class, "trasE");
+        FrenteD = hardwareMap.get(DcMotor.class, "FrenteD");
+        FrenteE = hardwareMap.get(DcMotor.class, "FrenteE");
+        TrasD = hardwareMap.get(DcMotor.class, "TrasD");
+        TrasE = hardwareMap.get(DcMotor.class, "TrasE");
         Shooter1 = hardwareMap.get(DcMotorEx.class, "shooter1");
         Shooter2 = hardwareMap.get(DcMotorEx.class, "shooter2");
-        Intake = hardwareMap.get(DcMotor.class, "intake");
+        Intake = hardwareMap.get(DcMotor.class, "Intake");
 
 
         ///set run using encoder dos motores
@@ -65,6 +65,11 @@ public class AutonomoIgao extends LinearOpMode {
 
     }
 
+    @Override
+    public void runOpMode() {
+        HardwareMap(hardwareMap);
+        waitForStart();
+    }
 
     ///config pro autonomo
     public void autonomous(int Dfrente, int Efrente, int trasD, int trasE,double Dpower, double Epower, double intake, double shooter1, double shooter2, int sleep) {
@@ -134,11 +139,5 @@ public class AutonomoIgao extends LinearOpMode {
 
     }
 
-
-    ///WaitForStart
-    public void runOpMode() {
-        HardwareMap(hardwareMap);
-        waitForStart();
-    }
 
 }
