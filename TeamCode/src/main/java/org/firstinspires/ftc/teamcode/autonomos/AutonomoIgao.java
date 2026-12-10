@@ -20,6 +20,7 @@ public class AutonomoIgao extends LinearOpMode {
 
     public CRServo servo1, servo2;
 
+    //setar o hardwareMap dos motores
     public void HardwareMap(com.qualcomm.robotcore.hardware.HardwareMap hardwareMap) {
         FrenteD = hardwareMap.get(DcMotor.class, "direita");
         FrenteE = hardwareMap.get(DcMotor.class, "esquerda");
@@ -29,27 +30,33 @@ public class AutonomoIgao extends LinearOpMode {
         Shooter2 = hardwareMap.get(DcMotorEx.class, "shooter2");
         Intake = hardwareMap.get(DcMotor.class, "intake");
 
+
+        ///set run using encoder dos motores
         FrenteD.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         FrenteE.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         TrasE.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         TrasD.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
+        ///set brake nos motores
         FrenteD.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         FrenteE.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         TrasD.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         TrasE.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         Intake.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
+        ///set runToPosition nos motores
         FrenteD.setMode(DcMotor.RunMode.RUN_TO_POSITION);
         FrenteE.setMode(DcMotor.RunMode.RUN_TO_POSITION);
         TrasE.setMode(DcMotor.RunMode.RUN_TO_POSITION);
         TrasD.setMode(DcMotor.RunMode.RUN_TO_POSITION);
 
+        ///set stopAndResetEncoder
         FrenteE.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         FrenteD.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         TrasE.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         TrasD.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
 
+        ///set direção motores
         FrenteE.setDirection(DcMotorSimple.Direction.FORWARD);
         FrenteD.setDirection(DcMotorSimple.Direction.FORWARD);
         TrasD.setDirection(DcMotorSimple.Direction.FORWARD);
@@ -58,20 +65,27 @@ public class AutonomoIgao extends LinearOpMode {
 
     }
 
+
+    ///config pro autonomo
     public void autonomous(int Dfrente, int Efrente, int trasD, int trasE,double Dpower, double Epower, double intake, double shooter1, double shooter2, int sleep) {
 
+
+        //set power
         Intake.setPower(intake);
         FrenteE.setPower(Epower);
         TrasE.setPower(Epower);
         FrenteD.setPower(Dpower);
         TrasD.setPower(Dpower);
 
+        ///set motores com nome do autonomo
         FrenteD.setTargetPosition(Dfrente);
         FrenteE.setTargetPosition(Efrente);
         TrasD.setTargetPosition(trasD);
         TrasE.setTargetPosition(trasE);
     }
 
+
+    ///set stopMotors
     public void stopMotors() {
         FrenteD.setPower(0);
         FrenteE.setPower(0);
@@ -86,6 +100,8 @@ public class AutonomoIgao extends LinearOpMode {
         TrasE.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
     }
 
+
+    ///calculo shooter PID
     public void Shooter(double shooter1,double shooter2) {
 
         Shooter1.setVelocity(shooter1);
@@ -118,6 +134,8 @@ public class AutonomoIgao extends LinearOpMode {
 
     }
 
+
+    ///WaitForStart
     public void runOpMode() {
         HardwareMap(hardwareMap);
         waitForStart();
